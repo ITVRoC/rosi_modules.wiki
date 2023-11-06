@@ -7,6 +7,8 @@ After running the `rosi_bringup/modules2.launch` launch file, the nodes are runn
 [INFO] Press Start + Select to enable operation.
 ```
 Therefore, press the Start + Select buttons to enable the nodes:
+
+
 ![f1](https://github.com/ITVRoC/rosi_modules/blob/main/wiki/figs/f1.png)
 
 
