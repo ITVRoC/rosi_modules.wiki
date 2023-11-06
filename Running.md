@@ -46,7 +46,28 @@ sudo ifconfig can0 txqueuelen 75
 $ roslaunch rosi_bringup core.launch
 ```
 
-6. Still in the ROSI computer, 
+6. Still in the ROSI computer, [configure the nodes](https://github.com/ITVRoC/rosi_modules/wiki/Set%E2%80%90up) that you want to bring up, and then run them by doing:
+```
+$ roslaunch rosi_bringup modules2.launch
+```
+Several messages should appear in the console. If the initialization is correct, the last message should be:
+```
+[INFO] Press Start + Select to enable operation.
+```
 
-
-
+7. In the base computer, run the `joy_node` with the following parameters:
+```
+<launch>
+	<!-- running the joystick node -->
+	<node name="joy_node" pkg="joy" type="joy_node" respawn="true">
+        <param name="deadzone" value="0.25" />
+        <param name="autorepeat_rate" value="1" />
+        <param name="coalesce_interval" value="0.05" />
+        <param name="default_trig_val" value = "True" />
+    </node>
+</launch>
+```
+If you have installed the `rosi_modules` in the base computer, just run
+```
+$ roslaunch rosi_bringup joy_only.launch
+```
