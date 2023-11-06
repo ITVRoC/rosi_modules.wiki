@@ -10,4 +10,4 @@ After installing, you might want to [set-up](https://github.com/ITVRoC/rosi_modu
 
 Now, its time to [run](https://github.com/ITVRoC/rosi_modules/wiki/Run#assumptions) the nodes. At this point, the robot is ready to operate.
 
-The package allows to issue velocity commands directly to the chassis frame using a [joystick](https://github.com/ITVRoC/rosi_modules/wiki/Operating-with-the-joystick), or by publishing `Twist` commands to the topic `/rosi/base/space/cmd_vel/autnav`.
+The package allows to issue velocity commands directly to the chassis frame using a [joystick](https://github.com/ITVRoC/rosi_modules/wiki/Operating-with-the-joystick), or by publishing `Twist` messages to the topic `/rosi/base/space/cmd_vel/autnav`.
