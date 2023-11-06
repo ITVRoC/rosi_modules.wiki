@@ -16,7 +16,7 @@ The next message in the terminal informs the current operation mode.
 
 
 # Operation modes
-The `rosi_modules` provides four operation modes to control the ROSI chassis:
+The `rosi_modules` provides four operation modes to control ROSI :
 - Mode A `base_flp_jnt_spc`  - Flippers in manual mode. 
 - Mode B `base_flp_base_spc` - Chassis in manual mode.
 - Mode C `base_posture_cntrl` - Chassis attitude controller.
