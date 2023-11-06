@@ -3,7 +3,7 @@
 - The `catkin build` has been used for compiling the `catkin_ws` folder.
 - The ROSI computer should have the `can` drive up and running.
 
-# Installing -- ROSI computer
+# Installing - ROSI computer
 
 In the ROSI computer, do the following:
 
@@ -25,7 +25,7 @@ $ git clone https://github.com/ITVRoC/rosi_modules
 That's it! The required packages should be ready-to-use in the ROSI computer.
 
 
-# Installing -- BASE computer
+# Installing - BASE computer
 
 For a common user, there is no need to install this package on the base computer. It needs only the `joy_node`, which can be installed using `$ sudo apt install ros-<$ROS-DISTRO>-joy`. Then, you can just create a simple launch file as [this one](https://github.com/ITVRoC/rosi_modules/blob/main/rosi_bringup/launch/joy_only.launch) for running the joystick with the adequate properties.
 
