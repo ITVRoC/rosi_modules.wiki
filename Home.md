@@ -6,7 +6,7 @@ First of all, you need to [install](https://github.com/ITVRoC/rosi_modules/wiki/
 
 In the base computer, you only need the joy_node and a joystick for properly operating the robot. However, if you want to improve the code, we recommend to install `rosi_modules` also in the base computer.
 
-After install, you might want to [set-up](https://github.com/ITVRoC/rosi_modules/wiki/Bring%E2%80%90up-set%E2%80%90up) which nodes will be called when running this package.
+After installing, you might want to [set-up](https://github.com/ITVRoC/rosi_modules/wiki/Bring%E2%80%90up-set%E2%80%90up) which nodes will be called when running this package.
 
 Now, its time to [run](https://github.com/ITVRoC/rosi_modules/wiki/Run#assumptions) the nodes. At this point, the robot is ready to operate.
 
