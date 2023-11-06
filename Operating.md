@@ -27,6 +27,9 @@ Each mode can be activated by pressing its respective digital directional button
 ![f2](https://github.com/ITVRoC/rosi_modules/blob/main/wiki/figs/f2.png)
 
 
+**Note:** Prior to activating Modes B and C, the flippers have to be manually set in a proper position. Refer to the following steps for the correct procedure.
+
+
 # Navigation commands
 In Modes A, B, and C, the left analogic stick issues navigation commands to ROSI, comprising moving forwards/backwards and turning around its vertical axis.
 
