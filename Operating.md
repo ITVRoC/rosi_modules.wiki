@@ -15,10 +15,20 @@ The next message in the terminal informs the current operation mode.
 
 # Operation modes
 The `rosi_modules` provides four operation modes to control the ROSI chassis:
-- MODE A - Flippers in manual mode. 
-- MODE B - Chassis in manual mode.
-- MODE C - Chassis attitude controller.
-- MODE D - Controlling the embedded 
+- MODE A `base_flp_jnt_spc`  - Flippers in manual mode. 
+- MODE B `base_flp_base_spc` - Chassis in manual mode.
+- MODE C `base_posture_cntrl` - Chassis attitude controller.
+- MODE D `gen3` - Controlling the embedded Kinova Gen3 robotic arm.
+
+Each mode can be activated by pressing its respective digital directional button in the joystick:
+
+![f2](https://github.com/ITVRoC/rosi_modules/blob/main/wiki/figs/f2.png)
+
+
+# Navigation commands
+In Modes A, B, and C, the left analogic stick issues navigation commands to ROSI, comprising moving forwards/backwards and turning around its vertical axis.
+
+![f3](https://github.com/ITVRoC/rosi_modules/blob/main/wiki/figs/f3.png)
 
 
 
