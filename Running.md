@@ -71,3 +71,5 @@ If you have installed the `rosi_modules` in the base computer, just run
 ```
 $ roslaunch rosi_bringup joy_only.launch
 ```
+
+That's it! At this stage, the ROSI computer is running the `rosi_core` and `rosi_modules` nodes, and the base computer should be properly connected to them.
