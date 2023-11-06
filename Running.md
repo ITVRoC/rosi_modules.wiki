@@ -27,4 +27,17 @@ usr: rosi
 pwd: rosi
 ```
 
-We recommend to register the ROSI IP on the `/etc/hosts/` file to facilitate this step. 
+**Note:** We recommend to register the ROSI IP on the `/etc/hosts/` file to facilitate this step. 
+
+
+4. Bring up the `can` network on the ROSI computer:
+```
+sudo ip link set down can0
+sudo ip link set can0 type can bitrate 500000
+sudo ip link set up can0
+sudo ifconfig can0 txqueuelen 75
+```
+
+**Note:** If not already set, we recommend to create a `.sh` file, populate it with the code abovementioned, and configure it to run automatically on the boot-up of the ROSI computer.
+
+5. 
