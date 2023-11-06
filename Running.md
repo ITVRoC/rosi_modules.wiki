@@ -40,4 +40,13 @@ sudo ifconfig can0 txqueuelen 75
 
 **Note:** If not already set, we recommend to create a `.sh` file, populate it with the code abovementioned, and configure it to run automatically on the boot-up of the ROSI computer.
 
-5. 
+
+5. On the ROSI computer, open a terminal and run the core nodes
+```
+$ roslaunch rosi_bringup core.launch
+```
+
+6. Still in the ROSI computer, 
+
+
+
