@@ -4,7 +4,7 @@ The algorithms are categorized into nine groups, each detailed in the following 
 
 * Red boxes denotes physical components or external modules.
 * Green boxes represent ROS nodes. The upper term is the package name, and the lower term is the node name.
-* Blue boxes signify \gls{ros} topics. The upper term is the \gls{ros} topic address, while the lower term is the type of the message.
+* Blue boxes signify ROS topics. The upper term is the ROS topic address, while the lower term is the type of the message.
 * Yellow diamonds are interconnections coded by letters, symbolizing the flow of data between the groups.
 
 Further details on the method you can find at Filipe Rocha's  Ph.D. thesis.
@@ -13,7 +13,7 @@ Further details on the method you can find at Filipe Rocha's  Ph.D. thesis.
 # ROSI controller input
 ![f1](https://github.com/ITVRoC/rosi_modules/blob/main/wiki/figs/ros1.png)
 
-The `ROSI controller input` group receives the joint state data from the eight motors of ROSI, specifically four for the traction joints and four for the flippers lever joints. This data is sourced from the `ROSI controller' component, a low-level structure that directly interfaces with the EPOS \gls{can} network. The ROSI controller facilitates the reading of data from these motors and issuing commands to control their behavior. As for the simulated model, it emulates the behavior of the ROSI controller, publishing the joint data and accepting commands for the model joints.
+The `ROSI controller input` group receives the joint state data from the eight motors of ROSI, specifically four for the traction joints and four for the flippers lever joints. This data is sourced from the `ROSI controller' component, a low-level structure that directly interfaces with the EPOS CAN network. The ROSI controller facilitates the reading of data from these motors and issuing commands to control their behavior. As for the simulated model, it emulates the behavior of the ROSI controller, publishing the joint data and accepting commands for the model joints.
 
 ### Topics
 * `/rosi/rosi_controller/joint_state`: Contains the joints state data, including torque, angular position, and velocity.
@@ -24,15 +24,15 @@ The `ROSI controller input` group receives the joint state data from the eight m
 # IMU input
 ![f1](https://github.com/ITVRoC/rosi_modules/blob/main/wiki/figs/ros2.png)
 
-The `IMU input` group is responsible for receiving and treating the orientation data of the chassis that is sourced by an \gls{imu}.
+The `IMU input` group is responsible for receiving and treating the orientation data of the chassis that is sourced by an IMU.
 
 ### Nodes
-* `imu_correct`: Provides a tool to adjust the orientation data provided by the \gls{imu} through an offset. This is particularly useful when the physical placement of the \gls{imu} unit does not align with the desired orientation for the chassis frame in the model.
+* `imu_correct`: Provides a tool to adjust the orientation data provided by the IMU through an offset. This is particularly useful when the physical placement of the IMU unit does not align with the desired orientation for the chassis frame in the model.
 
 
 ### Topics
 
-* `/mti/sensor/imu`: The orientation data in quaternion format from the \gls{imu}.
+* `/mti/sensor/imu`: The orientation data in quaternion format from the IMU.
 	
 * `/sensor/imu_corrected`: The orientation data corrected by a desired and constant angular offset.
 
@@ -44,7 +44,7 @@ The `IMU input` group is responsible for receiving and treating the orientation 
 
 The `Flipper touch detection` group provides the current state of each flipper, indicating whether they are in contact with any element or not.
 
-###Nodes
+### Nodes
 
 * `flippers_ground_touch_state`: Reads the torque and angular position of the flipper lever joints andestimates whether each flipper is in contact with the ground.
 
@@ -64,7 +64,7 @@ The `Ground interaction model` group copes with the robot's interaction with the
 
 * `ground_contact_point_wrt_base`: This node computes various pertinent vectors related to the interaction of the robot with the terrain based on the data from the flippers lever joints, the touch status of each flipper, and the chassis orientation. 
 		
-* `\textbf{base_ground_distance_from_contact_point`: It computes the ground contact plane of the robot, as well as the distance from the chassis frame \fr{R} to the elected contact plane.
+* `\textbf{base_ground_distance_from_contact_point`: It computes the ground contact plane of the robot, as well as the distance from the chassis frame {R} to the elected contact plane.
 
 
 ### Topics
@@ -147,7 +147,8 @@ The `Flippers lever management` group converts linear velocity commands in the p
 
 
 ### Nodes
-	* `flippers_cmd_v_z_sum`: This node sums the linear velocity commands for the propulsor frames {Pi} originating from the manual commands and from the chassis controller.
+	
+* `flippers_cmd_v_z_sum`: This node sums the linear velocity commands for the propulsor frames {Pi} originating from the manual commands and from the chassis controller.
 	
 * `flippers_space_2_joint_cmd_vel`: It converts the linear velocity commands for the propulsor frames {Pi} into angular speed commands for the flipper lever joints.
 	
@@ -203,7 +204,7 @@ The `ROSI controller output' group receives the angular speed commands for all j
 
 ### Nodes
 
-* `controller\_cmd\_req`: This node accepts angular speed commands in a generic format and translates them into a message protocol recognized by the ROSI Controller.
+* `controller_cmd_req`: This node accepts angular speed commands in a generic format and translates them into a message protocol recognized by the ROSI Controller.
 
 
 ### Topics
