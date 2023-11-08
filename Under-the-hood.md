@@ -143,15 +143,73 @@ The `Chassis controller` group comprises the chassis controllers.
 # Flippers lever management
 ![f1](https://github.com/ITVRoC/rosi_modules/blob/main/wiki/figs/ros7.png)
 
+The `Flippers lever management` group converts linear velocity commands in the propulsor frames {Pi} into angular speed commands for the flippers lever joints. Additionally, it includes functionalities for maintaining the flippers in contact with the ground and ensuring security.
 
+
+### Nodes
+	* `flippers_cmd_v_z_sum`: This node sums the linear velocity commands for the propulsor frames {Pi} originating from the manual commands and from the chassis controller.
+	
+* `flippers_space_2_joint_cmd_vel`: It converts the linear velocity commands for the propulsor frames {Pi} into angular speed commands for the flipper lever joints.
+	
+* `flippers_touch_granter`: Generates the angular speed command for the touch granter functionality.
+	
+* `flippers_cmd_sum`: Sums the angular speed commands for the flipper lever joints originating from the differential kinematic model and from the touch granter.
+	
+* `flippers_safety: It ensures that the flipper lever joints stay within the operational limits. Additionally, it restricts commands that exceed the maximum angular speed of these motors.
+
+
+### Topics
+
+* `/rosi/flippers/space/cmd_v_z`: The combined linear velocity command for the propulsor frames {Pi}.
+	
+* `/rosi/flippers/joint/cmd_vel/leveler`: The angular speed command for the flipper lever joints originating from the differential kinematics model.
+	
+* `/rosi/flippers/joint/cmd_vel/touch_granter`: The angular speed command for the flipper lever joints originating from the touch granter functionality.
+	
+* `/rosi/flippers/joint/cmd_vel/sum`: The combined angular speed command for the flipper lever joints.
+	
+* `/rosi/flippers/status/safety/max_pos_lock`: An array of boolean values indicating whether any flipper has reached one of its angular position limits.
+	
 
 ----------------------------------------------
 # Traction management
 ![f1](https://github.com/ITVRoC/rosi_modules/blob/main/wiki/figs/ros8.png)
 
+The `Traction management` group translates input commands for the chassis frame into angular speed commands for the wheels and flippers traction joints.
 
+
+### Nodes
+
+* `base_space_2_traction_joint_cmd_vel`: Converts linear and angular velocities for the chassis frame {R} into angular speed commands for the traction joints. It selects between applying of the wheel or of the flipper traction joints\ based on which of these two locomotion mechanisms is presently in contact with the ground.
+	
+* `traction_flipper_risal_compensator`: Calculates the angular speed command for the traction that counteracts the velocity arising in {Pi} due to the flipper lever joint.
+	
+* `traction_cmd_sum`: This node merges the angular speed commands for the traction joints originating from both the differential kinematics model and the risal compensator.
+
+
+### Topics
+
+* `/rosi/traction/joint/cmd_vel/navigation`: The joint speed command for the traction joint based on the differential kinematic model.
+	
+* `/rosi/traction/joint/cmd_vel/compensator`: The joint speed command for the traction joint based on the risal compensator functionality.
 
 
 ----------------------------------------------
 # ROSI controller output
 ![f1](https://github.com/ITVRoC/rosi_modules/blob/main/wiki/figs/ros9.png)
+
+The `ROSI controller output' group receives the angular speed commands for all joints of the robot and sends it to the ROSI Controller interface.
+
+
+### Nodes
+
+* `controller\_cmd\_req`: This node accepts angular speed commands in a generic format and translates them into a message protocol recognized by the ROSI Controller.
+
+
+### Topics
+
+* `/rosi/controller/req_cmd`: Each node responsible for sending commands to any joint of the robot should publish its command on this designated topic.
+	
+* `/rosi/rosi_controller/input`: The angular speed command for the joints formatted to be recognized and accepted by the ROSI Controller.
+
+
